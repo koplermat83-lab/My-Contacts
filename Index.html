@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        :root { --blue: #007AFF; --gray: #8E8E93; --light-gray: #F2F2F7; --border: #D1D1D6; }
+        body { font-family: -apple-system, sans-serif; background-color: white; margin: 0; padding: 0; user-select: none; }
+        .header { padding: 45px 20px 10px; position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(15px); z-index: 10; border-bottom: 0.5px solid var(--border); }
+        h1 { font-size: 32px; margin: 0; font-weight: 700; color: #000; }
+        #secret-menu { display: none; background: #fffbe6; padding: 15px; border-bottom: 1px solid #ffe58f; }
+        .s-input { width: calc(100% - 20px); padding: 10px; border: 1px solid #ca8a04; border-radius: 8px; margin-bottom: 10px; font-size: 16px; }
+        .s-btn { width: 100%; padding: 12px; background: #ca8a04; color: white; border: none; border-radius: 8px; font-weight: bold; }
+        .contact-list { padding: 0 20px; }
+        .contact-item { padding: 14px 0; border-bottom: 0.5px solid var(--border); font-size: 17px; color: #000; }
+        #detail-view { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 100; display: none; transform: translateY(100%); transition: transform 0.3s ease; }
+        .back-bar { padding: 15px 20px; color: var(--blue); font-size: 17px; }
+        .d-body { padding: 20px; text-align: center; }
+        .d-avatar { width: 80px; height: 80px; background: var(--gray); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 36px; }
+        .d-name { font-size: 26px; font-weight: 600; margin-bottom: 25px; }
+        .d-info-card { background: var(--light-gray); border-radius: 12px; padding: 12px 16px; text-align: left; margin-bottom: 12px; }
+        .d-label { color: var(--blue); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+        .d-value { font-size: 18px; color: #000; }
+    </style>
+</head>
+<body>
+<div class="header"><h1 onclick="checkSecret()">Kontak</h1></div>
+<div id="secret-menu">
+    <input type="text" id="suffixIn" class="s-input" maxlength="4" value="2024" placeholder="4 angka belakang">
+    <input type="text" id="nameIn" class="s-input" placeholder="Tambah nama baru...">
+    <button class="s-btn" onclick="updateAll()">SIMPAN & UPDATE</button>
+</div>
+<div class="contact-list" id="contactArea"></div>
+<div id="detail-view">
+    <div class="back-bar" onclick="closeDetail()"><span>‹ Kontak</span></div>
+    <div class="d-body">
+        <div class="d-avatar" id="det-av"></div>
+        <div class="d-name" id="det-name"></div>
+        <div class="d-info-card"><div class="d-label">telepon</div><div class="d-value" id="det-phone"></div></div>
+        <div class="d-info-card"><div class="d-label">nada dering</div><div class="d-value">Default</div></div>
+    </div>
+</div>
+<script>
+    let masterNames = ["Abdul Gofar", "Aditya Pratama", "Agus Setiawan", "Ahmad Fauzi", "Andi Wijaya", "Anisa Putri", "Ari Lasso", "Bambang Pamungkas", "Budi Sudarsono", "Citra Kirana", "Dedi Kurniawan", "Dewi Lestari", "Dian Sastro", "Eko Prasetyo", "Fajar Sadboy", "Gading Marten", "Gisel Anastasia", "Hendra Saputra", "Indah Sari", "Joko Widodo", "Lesti Kejora", "Luna Maya", "Najwa Shihab", "Putri Utami", "Raffi Ahmad", "Raisa Andriana", "Rizky Ramadhan", "Siti Aminah", "Sule Prikitiw", "Zaskia Mecca"];
+    // Tambahkan nama lain sampai 100 di sini jika perlu
+    let secretClicks = 0;
+    function checkSecret() { secretClicks++; if (secretClicks >= 5) { const menu = document.getElementById('secret-menu'); menu.style.display = menu.style.display === 'block' ? 'none' : 'block'; secretClicks = 0; } }
+    function updateAll() { const newName = document.getElementById('nameIn').value.trim(); if(newName) { masterNames.push(newName); document.getElementById('nameIn').value = ""; } renderContacts(); document.getElementById('secret-menu').style.display = 'none'; }
+    function renderContacts() { const area = document.getElementById('contactArea'); const suffix = document.getElementById('suffixIn').value || "0000"; area.innerHTML = ""; masterNames.sort().forEach(nama => { const mid = Math.floor(111111 + Math.random() * 888888); const fullNum = `08${mid}${suffix}`; const div = document.createElement('div'); div.className = 'contact-item'; div.innerText = nama; div.onclick = () => openDetail(nama, fullNum); area.appendChild(div); }); }
+    function openDetail(nama, phone) { document.getElementById('det-name').innerText = nama; document.getElementById('det-phone').innerText = phone; document.getElementById('det-av').innerText = nama.charAt(0); const view = document.getElementById('detail-view'); view.style.display = 'block'; setTimeout(() => view.style.transform = 'translateY(0)', 10); }
+    function closeDetail() { const view = document.getElementById('detail-view'); view.style.transform = 'translateY(100%)'; setTimeout(() => view.style.display = 'none', 300); }
+    renderContacts();
+</script>
+</body>
+</html>
